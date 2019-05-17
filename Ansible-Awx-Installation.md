@@ -6,8 +6,11 @@ This installation guide assumes that you are installing Ansible Awx on the same 
 ### Prerequisites:
 
 Python and pip installed: `sudo apt-get install python python-pip`
+
 [Docker (latest version) installed](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+
 Docker python module installed: `sudo pip install docker`
+
 [Ansible installed](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html#latest-releases-via-apt-ubuntu)
 
 
