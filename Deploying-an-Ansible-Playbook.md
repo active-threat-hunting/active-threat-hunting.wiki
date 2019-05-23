@@ -11,7 +11,9 @@ A local machine with the `ansible` package installed.
 ### Installation:
 1. Clone the repository and `cd` into the appropriate directory on your local machine:
 
-`git clone https://github.com/heywoodlh/active-threat-hunting.git && cd active-threat-hunting/ansible/graylog`
+```
+git clone https://github.com/heywoodlh/active-threat-hunting.git && cd active-threat-hunting/ansible/graylog
+```
 
 
 2. Edit the `inventory` file with your specific configuration. Go through each variable and make sure they are suitable for your configuration.
