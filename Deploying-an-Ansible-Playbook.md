@@ -1,4 +1,4 @@
-This article will walk you through some essential concepts to get started with Ansible Playbooks. As an example, we will deploy Graylog using the Ansible Playbook provided.
+This article will walk you through some essential concepts to get started with Ansible Playbooks. As an example, we will deploy Graylog using the Ansible Playbook provided in the repository.
 
 ### Prerequisites:
 A remote Ubuntu Server with Python3 installed: `sudo apt-get update && sudo apt-get install python3 python3-pip -y`
