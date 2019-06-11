@@ -82,7 +82,7 @@ Download Kolide Launcher releases from the [Github repository](﻿https://github
 Here is an example command for running Launcher:
 
 ```
-./launcher --hostname=172.16.27.168:8080 --osqueryd_path=/Users/heywoodlh/Downloads/darwin/osqueryd --enroll_secret=ugCywf2cHdyEX2Jsbj4eQ6HrzFcjxVdt --autoupdate --insecure
+./launcher --hostname=172.16.27.168:8080 --osqueryd_path=~/Downloads/darwin/osqueryd --enroll_secret=[my-enroll-secret] --autoupdate --insecure
 ```
 
 Best practice would be to create a system service for your respective operating system.
