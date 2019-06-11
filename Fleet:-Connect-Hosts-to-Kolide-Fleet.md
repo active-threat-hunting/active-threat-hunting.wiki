@@ -4,7 +4,7 @@ This guide will walk through creating packages to tie clients into Kolide Fleet.
 
 There are three ways to get clients to start communicating with Kolide Fleet:
 
-1. Using Kolide's [package-builder](https://github.com/kolide/fleet/blob/master/docs/infrastructure/adding-hosts-to-fleet.md#generating-packages). 
+1. Using Kolide Launcher's [package-builder](https://github.com/kolide/fleet/blob/master/docs/infrastructure/adding-hosts-to-fleet.md#generating-packages). 
 2. Using Kolide's [Launcher](https://github.com/kolide/launcher)
 3. Installing `osquery` manually on hosts and configuring the binary to connect to Kolide Fleet.
 
@@ -16,7 +16,7 @@ Your enroll secret will be needed in all methods to get clients to connect to Fl
 In the Fleet Interface's home page, go to Add New Host > Reveal Secret.
 
 
-### Using Kolide's Package Builder to Create Installer Package:
+### Using Kolide Launcher's `package-builder` to Create Installer Package:
 
 The following link has documentation on using `package-builder`: [https://github.com/kolide/fleet/blob/master/docs/infrastructure/adding-hosts-to-fleet.md](https://github.com/kolide/fleet/blob/master/docs/infrastructure/adding-hosts-to-fleet.md#generating-packages)
 
