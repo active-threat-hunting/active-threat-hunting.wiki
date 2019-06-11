@@ -20,7 +20,7 @@ In the Fleet Interface's home page, go to Add New Host > Reveal Secret.
 
 The following link has documentation on using `package-builder`: [https://github.com/kolide/fleet/blob/master/docs/infrastructure/adding-hosts-to-fleet.md](https://github.com/kolide/fleet/blob/master/docs/infrastructure/adding-hosts-to-fleet.md#generating-packages)
 
-The most convenient method for connecting hosts to Kolide Fleet is using Launcher by Kolide to create a package that bundles `osquery` with all of its necessary configurations to connect to the server running Fleet.
+The most convenient method for connecting hosts to Kolide Fleet is using Launcher's package-builder to create a package that bundles `osquery` with all of its necessary configurations and with a pre-configured system service to connect to the server running Fleet.
 
 
 #### Limitations:
