@@ -1,6 +1,6 @@
 This article will walk through an example configuration for Ubuntu Server for server-side preparation to be managed by Ansible. 
 
-_Note: This is just a basic, general configuration and is not using security best practices. It is intended to get users on their feet to start using Ansible to manage servers. Additional security controls should be considered and deployed based on the needs of the organization or user that will be using Ansible._
+_Note: This is just a basic, general configuration and is not using security best practices. It is intended to get users on their feet to start using Ansible to manage servers, but should not be considered a comprehensive guide. Additional security controls should be considered and used based on the needs of the organization or user that will be using Ansible._
 
 
 ## Auto Setup:
