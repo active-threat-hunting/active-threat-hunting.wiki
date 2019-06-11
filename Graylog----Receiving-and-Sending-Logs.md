@@ -1,11 +1,15 @@
 This guide will walk through setting up a single syslog input on Graylog to receive logs and setting up a remote server to send logs.
 
+
+
 ### Assumptions:
 
 1. Graylog should already be installed and running.
 2. A local machine with Ansible installed and can access a remote server via SSH.
 3. The remote server has an SSH user that Ansible can interface with.
 4. The desired port for Graylog to listen for syslog messages is port 1514.
+
+
 
 ### Create a Graylog input:
 
@@ -22,6 +26,7 @@ Select the "Select Input" bar, choose the "Syslog UDP" option and then press "La
 On the next page, fill out the configuration desired. This guide will assume that the port chosen for the input is 1514.
 
 Once created, the input should show as running after a few moments.
+
 
 
 ### Configuring Rsyslog via Ansible:
@@ -64,6 +69,7 @@ Once the `inventory` file has the desired values, run the playbook:
 ```
 ansible-playbook -i inventory logging.yml
 ```
+
 
 
 ### Verifying Logs Are Being Received:
