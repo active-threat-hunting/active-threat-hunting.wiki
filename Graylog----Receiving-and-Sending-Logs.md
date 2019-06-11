@@ -84,6 +84,10 @@ System > Inputs > [Your Input] > Received Messages
 Assuming logs are being received on that input, messages should be populating in the main search dashboard. SSH into the remote server to generate relevant logs just to be sure it has something to send.
 
 
+[[https://github.com/heywoodlh/active-threat-hunting/blob/master/docs/media/graylog-input-3.png]]
+
+
+
 #### Packet Capture:
 To verify logs are hitting the server using a shell on the server, SSH into the Graylog server and issue the following command:
 
