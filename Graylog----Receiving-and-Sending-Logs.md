@@ -13,11 +13,11 @@ Login to the Graylog web interface.
 
 Go to System > Inputs.
 
-[[docs/media/graylog-input-1.png]]
+[[/docs/media/graylog-input-1.png]]
 
 Select the "Select Input" bar, choose the "Syslog UDP" option and then press "Launch Input".
 
-[[docs/media/graylog-input-2.png]]
+[[/docs/media/graylog-input-2.png]]
 
 On the next page, fill out the configuration desired. This guide will assume that the port chosen for the input is 1514.
 
