@@ -34,7 +34,7 @@ ansible_connection: winrm
 ansible_winrm_server_cert_validation: ignore
 
 # If using 'become' to elevate privileges
-﻿become_method: run_as
+﻿become_method: runas
 ```
 
 
