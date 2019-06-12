@@ -33,3 +33,8 @@ ansible_connection: winrm
 # The following is necessary for Python 2.7.9+ when using default WinRM self-signed certificates:
 ansible_winrm_server_cert_validation: ignore
 ```
+
+
+### Additional Information:
+
+https://medium.com/the-sysadmin/managing-windows-machines-with-ansible-60395445069f
