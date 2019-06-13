@@ -47,7 +47,7 @@ objc[27587]: +[__NSPlaceholderDate initialize] may have been in progress in anot
 objc[27587]: +[__NSPlaceholderDate initialize] may have been in progress in another thread when fork() was called. We cannot safely call it or ignore it in the fork() child process. Crashing instead. Set a breakpoint on objc_initializeAfterForkError to debug.
 ```
 
-The fix is to run the following command:
+The fix is to run the following command (for persistence place the command in your `.bashrc` file or in your shell's config file):
 
 ```
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
