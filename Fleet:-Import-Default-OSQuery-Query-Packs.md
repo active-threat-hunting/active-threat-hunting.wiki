@@ -29,4 +29,7 @@ Repeat for each pack desired to import.
 
 
 
-Additional link: https://gist.github.com/marpaia/9e061f81fa60b2825f4b6bb8e0cd2c77
+### Additional links: 
+https://gist.github.com/marpaia/9e061f81fa60b2825f4b6bb8e0cd2c77
+
+https://github.com/palantir/osquery-configuration/tree/master/Fleet
