@@ -28,6 +28,8 @@ sudo pip3 install pywinrm
 Use the following variables in inventory files to connect to the Windows hosts:
 
 ```
+ansible_user: ansible
+ansible_password: mypassword
 ansible_port: 5986
 ansible_connection: winrm
 # The following is necessary for Python 2.7.9+ when using default WinRM self-signed certificates:
@@ -35,6 +37,7 @@ ansible_winrm_server_cert_validation: ignore
 
 # If using 'become' to elevate privileges
 ﻿become_method: runas
+become_user: ansible
 ```
 
 ### Mac Errors when Connecting to Windows:
