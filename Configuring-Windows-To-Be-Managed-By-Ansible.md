@@ -1,4 +1,4 @@
-### Download and run the Powershell Configuration Script:
+### Download and run the Powershell Remote Configuration Script:
 
 Run the following command on the Windows host in an Admin Powershell session:
 
@@ -7,6 +7,36 @@ Powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "iex ((new-object net
 ```
 
 This command will configure WinRM to run on the Windows host on port 5986.
+
+### Create a Dedicate User for Ansible:
+
+The following Powershell commands will create an Ansible user for you, for Ansible to use.
+
+```
+$username="ansible"
+$password="myawesomepassword"
+
+
+$securePassword = ConvertTo-SecureString $password -AsPlainText -Force
+$op = Get-LocalUser | Where-Object {$_.Name -eq $username}
+
+if ( -not $op)
+{
+  New-LocalUser $username -Password $securePassword -FullName "Ansible Service Account" -Description "Account used by ansible." -UserMayNotChangePassword -PasswordNeverExpires
+  Add-LocalGroupMember -Group "Administrators" -Member $username
+  Remove-Variable username
+  Remove-Variable password
+  Remove-Variable securePassword
+}
+else
+{
+  echo "User $username already exists"
+  Remove-Variable username
+  Remove-Variable password
+  Remove-Variable securePassword
+  exit 0
+}
+```
 
 
 ### Install the pywinrm Python module on the Ansible controller:
