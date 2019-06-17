@@ -1,7 +1,10 @@
 This article will walk you through some essential concepts to get started with Ansible Playbooks. As an example, we will deploy Graylog using the Ansible Playbook provided in the repository.
 
 ### Prerequisites:
-A remote Debian/Ubuntu server with Python3 and Pip3 installed: `sudo apt-get update && sudo apt-get install python3 python3-pip -y`
+A remote Debian/Ubuntu server with Python3 and Pip3 installed: 
+```
+sudo apt-get update && sudo apt-get install python3 python3-pip -y
+```
 
 A user on the server that can run sudo non-interactively and is configured for passwordless SSH access (use an SSH key).
 
