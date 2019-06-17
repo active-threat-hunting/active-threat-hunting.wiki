@@ -58,5 +58,8 @@ These examples will assume that the machine running `fleetctl` also has `jq` ins
 
 ### Additional Information:
 
-For more examples:
+For more examples for `fleetctl`:
 [https://github.com/kolide/fleet/blob/master/docs/cli/setup-guide.md](https://github.com/kolide/fleet/blob/master/docs/cli/setup-guide.md)
+
+For OSQuery's query syntax:
+[https://osquery.readthedocs.io/en/stable/introduction/sql/](https://osquery.readthedocs.io/en/stable/introduction/sql/)
