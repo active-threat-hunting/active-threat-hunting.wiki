@@ -29,7 +29,7 @@ These examples will assume that the machine running `fleetctl` also has `jq` ins
 #### Query all Ubuntu hosts for kernel information:
 
 ```
-❯ fleetctl query --labels "Ubuntu Linux" --query 'select * FROM kernel_info;' --quiet | jq '.'
+❯ fleetctl query --labels "Ubuntu Linux" --query 'select * from kernel_info;' --quiet | jq '.'
 {
   "host": "ubuntu1.example.com",
   "rows": [
@@ -48,7 +48,7 @@ These examples will assume that the machine running `fleetctl` also has `jq` ins
 #### Query a single host for kernel info but use jq filters to retrieve only the hostname and kernel version:
 
 ```
-❯ fleetctl query --hosts ubuntu1.example.com --query 'select * FROM kernel_info;' --quiet | jq '.host, (.rows | .[].version)'
+❯ fleetctl query --hosts ubuntu1.example.com --query 'select * from kernel_info;' --quiet | jq '.host, (.rows | .[].version)'
 "ubuntu1.example.com"
 "4.15.0-51-generic"
 ```
