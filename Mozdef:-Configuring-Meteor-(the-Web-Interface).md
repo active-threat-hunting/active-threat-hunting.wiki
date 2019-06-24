@@ -12,5 +12,10 @@ OPTIONS_METEOR_AUTHENTICATIONTYPE is meteor-password by default and can be set t
 OPTIONS_REMOVE_FEATURES is empty by default, but if you pass a comma separated list of features you'd like to remove they will no longer be available.
 ```
 
-Set those variables when running docker-compose to build Mozdef (or re-build Mozdef).
+Set those variables when running docker-compose to build Mozdef (or re-build Mozdef) like so:
+
+```
+cd /opt/mozdef/docker/compose
+docker-compose build --build-arg OPTIONS_METEOR_ENABLECLIENTACCOUNTCREATION=False
+```
 
