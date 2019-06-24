@@ -1,11 +1,20 @@
 This guide will walk through installation of Mozdef on a Linux server.
 
 ### Prerequisites:
+If using Ansible, `python` and `python3-pip` should already by installed on your Linux host.
 
-`docker` and `docker-compose` installed
-`git` installed
+If installing manually, make sure the following dependencies are installed and configured:
+
+```
+docker 
+docker-compose 
+git
+```
 
 ### Installation:
+
+#### Ansible:
+
 
 ```
 sudo su -
