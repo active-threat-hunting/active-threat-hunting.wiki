@@ -16,6 +16,6 @@ Set those variables when running docker-compose to build Mozdef (or re-build Moz
 
 ```
 cd /opt/mozdef/docker/compose
-docker-compose build --build-arg OPTIONS_METEOR_ENABLECLIENTACCOUNTCREATION=False .
+docker-compose build --build-arg OPTIONS_METEOR_ENABLECLIENTACCOUNTCREATION=False 
 ```
 
