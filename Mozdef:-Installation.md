@@ -44,4 +44,4 @@ ExecStart=/usr/local/bin/docker-compose up
 WantedBy=multi-user.target
 ```
 
-Place the file in `/etc/systemd/system/mozdef.service` and then run `sudo systemctl enable --now mozdef.service`.
+Place the file in `/etc/systemd/system/mozdef.service` and then run `systemctl enable --now mozdef.service`.
