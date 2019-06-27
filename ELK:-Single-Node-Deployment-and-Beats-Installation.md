@@ -192,7 +192,7 @@ Create a self-signed SSL certificate:
 ```
 sudo mkdir -p /etc/nginx/ssl/
 
-sudo openssl req -x509 -newkey rsa:4096 -nodes -keyout /etc/nginx/ssl/kibana-server.key -out /etc/nginx/ssl/server.cert -days 365
+sudo openssl req -x509 -newkey rsa:4096 -nodes -keyout /etc/nginx/ssl/kibana-server.key -out /etc/nginx/ssl/kibana-server.cert -days 365
 ```
 
 Then generate an `.htpasswd` file (replace `your-username` with your desired username):
@@ -231,8 +231,8 @@ server {
     auth_basic "Restricted";
     auth_basic_user_file /etc/nginx/ssl/.htpasswd;
   }
-  ssl_certificate /etc/nginx/ssl/server.cert;
-  ssl_certificate_key /etc/nginx/ssl/server.key;
+  ssl_certificate /etc/nginx/ssl/kibana-server.cert;
+  ssl_certificate_key /etc/nginx/ssl/kibana-server.key;
 }
 ```
 
