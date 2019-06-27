@@ -7,12 +7,19 @@ The assumptions made in this example deployment:
 - [A user has been configured for Ansible to interface with](https://github.com/heywoodlh/active-threat-hunting/wiki/Ansible:-Configuring-an-Ubuntu-Server-To-Be-Managed-By-Ansible).
 - [Your control node has Ansible installed](﻿https://github.com/heywoodlh/active-threat-hunting/wiki/Ansible:-Install-Ansible-Package-on-Control-Node). The control node will be referred to as the "local machine" in this guide.
 - Remote Server Configuration:
+
 	Ubuntu 18.04
+
 	8 GB of RAM
+
 	3 vCPU
+
     IP: 192.168.1.5
+
 	Username: ansible
+
 	SSH Key (on local machine): `/home/ansible/.ssh/id_rsa`
+
 	Passwordless `sudo` authentication has been configured for `ansible` user on remote server.
 
 ### ELK Installation:
