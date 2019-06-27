@@ -236,6 +236,11 @@ server {
 }
 ```
 
+Ensure the Nginx user can access the newly created files:
+```
+sudo chown -R www-data:www-data /etc/nginx/ssl/
+```
+
 Enable the new configuration and restart Nginx:
 
 ```
