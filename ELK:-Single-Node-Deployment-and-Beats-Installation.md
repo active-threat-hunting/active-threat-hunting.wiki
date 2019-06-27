@@ -183,14 +183,10 @@ __Playbooks were not written for this step as it's not optimal for every situati
 
 SSH into the remote server and run the following commands there.
 
-Set a more secure umask for this setup:
-```
-umask 077
-```
-
 Create a self-signed SSL certificate:
 ```
 sudo mkdir -p /etc/nginx/ssl/
+sudo chmod 700 /etc/nginx/ssl/
 
 sudo openssl req -x509 -newkey rsa:4096 -nodes -keyout /etc/nginx/ssl/kibana-server.key -out /etc/nginx/ssl/kibana-server.cert -days 365
 ```
