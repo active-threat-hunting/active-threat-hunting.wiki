@@ -243,6 +243,7 @@ Enable the new configuration and restart Nginx:
 sudo ln -s /etc/nginx/sites-available/kibana /etc/nginx/sites-enabled/kibana
 
 sudo systemctl restart nginx.service
+sudo systemctl enable nginx.service
 ```
 
 Now Kibana will be available on https://192.168.1.5.
