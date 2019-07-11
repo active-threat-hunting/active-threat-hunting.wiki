@@ -6,7 +6,7 @@ Description=Iptables service
 
 [Service]
 User=root
-ExecStart=/sbin/iptables-restore < /etc/iptables.rules
+ExecStart=bash -c '/sbin/iptables-restore < /etc/iptables.rules'
 
 [Install]
 WantedBy=multi-user.target
