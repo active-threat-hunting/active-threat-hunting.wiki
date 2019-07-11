@@ -258,18 +258,18 @@ Assuming all of the above commands were correctly run and didn't have any errors
 
 If using ports 80 and 443 to serve Kibana via HTTP(S), you should probably restrict it to only be accessible from localhost. This can be done using `iptables`:
 ```
-sudo iptables -A INPUT -p tcp --dport 5601 --src 127.0.0.1 -j ACCEPT
+sudo iptables -A FORWARD -p tcp --dport 5601 --src 127.0.0.1 -j ACCEPT
 
-sudo iptables -A INPUT -p tcp --dport 5601 -j DROP
+sudo iptables -A FORWARD -p tcp --dport 5601 -j DROP
 ```
 
 Run the following commands to restrict ports 9200 and 9300 to `localhost` so Elasticsearch isn't exposed to the network:
 ```
-sudo iptables -A INPUT -p tcp --dport 9200 --src 127.0.0.1 -j ACCEPT
-﻿﻿sudo iptables -A INPUT -p tcp --dport 9300 --src 127.0.0.1 -j ACCEPT
+sudo iptables -A FORWARD -p tcp --dport 9200 --src 127.0.0.1 -j ACCEPT
+﻿﻿sudo iptables -A FORWARD -p tcp --dport 9300 --src 127.0.0.1 -j ACCEPT
 
-sudo iptables -A INPUT -p tcp --dport 9200 -j DROP
-sudo iptables -A INPUT -p tcp --dport 9300 -j DROP
+sudo iptables -A FORWARD -p tcp --dport 9200 -j DROP
+sudo iptables -A FORWARD -p tcp --dport 9300 -j DROP
 ```
 
 If in the future another Elasticsearch node is needed, these rules will need to be modified to allow the second Elasticsearch node.
