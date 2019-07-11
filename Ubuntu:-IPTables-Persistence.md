@@ -15,7 +15,7 @@ ExecStart=/sbin/iptables-restore -n /etc/iptables.rules
 WantedBy=multi-user.target
 ```
 
-Run the following to restore `/etc/iptables.rules` on boot: 
+Run the following enable the service to run on boot: 
 
 `sudo systemctl enable iptables-restore.service`.
 
