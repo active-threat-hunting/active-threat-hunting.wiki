@@ -42,7 +42,11 @@ elk:
     ansible_ssh_user: ansible
     ansible_ssh_private_key_file: /home/ansible/.ssh/id_rsa
     ansible_python_interpreter: "/usr/bin/env python3"
-    elk_uri: "192.168.1.5"
+    bootstrap_password: "changeme"
+    xpack_password: "changeme"
+    xpack_encryption_key: "something_at_least_32_characters"
+    self_sign_ssl_options: "'/C=GB/ST=London/L=London/O=Global Security/OU=IT Department/CN=192.168.1.5'"
+    elk_uri: "localhost"
     elk_version_tag: "7.2.0"
     elk_system_user: "elk-docker"
     elk_system_user_uid: 3150
@@ -54,6 +58,11 @@ elk:
     logstash_netflow_port: 9995
 ```
 
+
+The MOST important variables to change would be password variables. Best practice would be not to have credentials stored in a playbook or any text file but instead to use a vault. For simplicity's sake, though, we will just store it in a text file.
+
+If you change any of the logstash ports, modify the corresponding logstash configuration in `./files/logstash/`.
+
 Once the `inventory` file has been modified as needed, install the Ansible Galaxy role dependencies:
 ```
 ansible-galaxy install -r requirements.yml
@@ -64,7 +73,9 @@ Once dependencies have installed, run the `elk.yml` playbook:
 ansible-playbook -i inventory elk.yml
 ```
 
-Upon completion, Kibana should be available at http://192.168.1.5:5601. Elasticsearch will also be exposed to the network on ports 9200 and 9300.
+Upon completion, Kibana should be available at https://192.168.1.5:5601. Elasticsearch will also be exposed to the network on ports 9200 and 9300 (which access to those ports should be restricted at some point). 
+
+Login to Kibana with the username `elastic` and the password that was set as the `xpack_password` variable in the `inventory` file.
 
 
 ### Beats Installation:
@@ -136,7 +147,8 @@ logging:
     ansible_ssh_user: ansible
     ansible_ssh_private_key_file: /home/ansible/.ssh/id_rsa
     ansible_python_interpreter: "/usr/bin/env python3"
-    elasticsearch_server: "192.168.1.5:9200"
+    elasticsearch_username: "elastic"
+    elasticsearch_password: "changeme"
 ```
 
 __Note: This playbook assumes the host is running all the Beats in Docker containers. The `elasticsearch_server` variable should equal the value of the Elasticsearch URI that will be available relative to the Beats Docker containers that will be deployed. If unsure, make it the IP address/hostname that you are able to access via SSH.__
@@ -164,9 +176,11 @@ logging:
     ansible_ssh_private_key_file: /home/ansible/.ssh/id_rsa
     ansible_python_interpreter: "/usr/bin/env python3"
     kibana_server: "192.168.1.5:5601"
+    elasticsearch_username: "elastic"
+    elasticsearch_password: "changeme"
 ```
 
-__Note: This playbook assumes the host is running all the Beats in Docker containers. The `kibana_server` variable should equal the value of the kibana URI that will be available relative to the Beats Docker containers that will be deployed. If unsure, make it the IP address/hostname that you are able to access via SSH.__
+Set the `elasticsearch_username` and `elasticsearch_password` to equal the same username and password that is setup 
 
 Once the `inventory` file has been modified as needed, install the Ansible Galaxy role dependencies:
 ```
@@ -178,76 +192,6 @@ Once dependencies have installed, run the `kibana-setup.yml` playbook:
 ansible-playbook -i kibana-inventory kibana-setup.yml
 ```
 
-### Secure Kibana's Web Interface:
-__Playbooks were not written for this step as it's not optimal for every situation. This will require manual installation and configuration on the remote server preferably over SSH.__
-
-SSH into the remote server and run the following commands there.
-
-Create a self-signed SSL certificate:
-```
-sudo mkdir -p /etc/nginx/ssl/
-sudo chmod 700 /etc/nginx/ssl/
-
-sudo openssl req -x509 -newkey rsa:4096 -nodes -keyout /etc/nginx/ssl/kibana-server.key -out /etc/nginx/ssl/kibana-server.cert -days 365
-```
-
-Then generate an `.htpasswd` file (replace `your-username` with your desired username):
-
-```
-sudo apt-get update && sudo apt-get install apache2-utils -y
-
-sudo htpasswd -c /etc/nginx/ssl/.htpasswd [your-username]
-```
-
-Then, install Nginx:
-```
-sudo apt-get update && sudo apt-get install nginx -y
-```
-
-Remove the default Nginx configuration that was just installed:
-```
-sudo rm /etc/nginx/sites-enabled/default
-```
-
-Create a new Kibana configuration in `/etc/nginx/sites-available/kibana` with the following configuration (replacing `server_name` directive with your own configuration):
-```
-server {
-  listen 80 default_server;
-  listen [::]:80 default_server;
-  server_name 192.168.1.5;
-  return 301 https://$host$request_uri;
-}
-
-server {
-  listen 443 ssl;
-  server_name 192.168.1.5;
-
-  location / {
-    proxy_pass http://localhost:5601;
-    auth_basic "Restricted";
-    auth_basic_user_file /etc/nginx/ssl/.htpasswd;
-  }
-  ssl_certificate /etc/nginx/ssl/kibana-server.cert;
-  ssl_certificate_key /etc/nginx/ssl/kibana-server.key;
-}
-```
-
-Ensure the Nginx user can access the newly created files:
-```
-sudo chown -R www-data:www-data /etc/nginx/ssl/
-```
-
-Enable the new configuration and restart Nginx:
-
-```
-sudo ln -s /etc/nginx/sites-available/kibana /etc/nginx/sites-enabled/kibana
-
-sudo systemctl restart nginx.service
-sudo systemctl enable nginx.service
-```
-
-Now Kibana will be available on https://192.168.1.5.
-
 
 ### Conclusion:
 
@@ -258,6 +202,6 @@ Assuming all of the above commands were correctly run and didn't have any errors
 
 If using ports 80 and 443 to serve Kibana via HTTP(S), you should probably restrict all ports associated with the ELK Stack to only be accessible from localhost (or approved hosts). These ports are:
 
-5601 - Kibana
+5601 - Kibana (https)
 9200 - Elasticsearch
 9300 - Elasticsearch
