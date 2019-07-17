@@ -46,7 +46,7 @@ elk:
     xpack_password: "changeme"
     xpack_encryption_key: "something_at_least_32_characters"
     self_sign_ssl_options: "'/C=GB/ST=London/L=London/O=Global Security/OU=IT Department/CN=192.168.1.5'"
-    elk_uri: "localhost"
+    elk_uri: "192.168.1.5"
     elk_version_tag: "7.2.0"
     elk_system_user: "elk-docker"
     elk_system_user_uid: 3150
