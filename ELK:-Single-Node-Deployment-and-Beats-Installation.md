@@ -75,7 +75,7 @@ ansible-playbook -i inventory elk.yml
 
 Upon completion, Kibana should be available at https://192.168.1.5:5601. Elasticsearch will also be exposed to the network on ports 9200 and 9300 (which access to those ports should be restricted at some point). 
 
-Login to Kibana with the username `elastic` and the password that was set as the `xpack_password` variable in the `inventory` file.
+Login to Kibana with the username `elastic` and the password that was set as the `xpack_password` variable in the `inventory` file. I would recommend creating a separate user to login with and administer the system with. 
 
 
 ### Beats Installation:
@@ -107,8 +107,6 @@ logging:
     beats_version_tag: "7.2.0"
 ```
 
-__Note: This playbook deploys all the Beats in Docker containers to minimize the complication of dealing with multiple package managers. The `beats_server` variable should equal the value of the Beats input that will be available relative to the Beats Docker containers that will be deployed. If unsure, make it the IP address/hostname that you are able to access via SSH.__
-
 Once the `inventory` file has been modified as needed, install the Ansible Galaxy role dependencies:
 ```
 ansible-galaxy install -r requirements.yml
@@ -122,7 +120,7 @@ ansible-playbook -i inventory all-beats.yml
 
 ### ELK Configuration for Beats:
 
-__This only needs to run against the ELK host once.__
+__This step only needs to run against the ELK host once.__
 
 Beats have the ability to configure Elasticsearch and Kibana, in order to more effectively digest the documents received from Beats.
 
@@ -151,7 +149,7 @@ logging:
     elasticsearch_password: "changeme"
 ```
 
-__Note: This playbook assumes the host is running all the Beats in Docker containers. The `elasticsearch_server` variable should equal the value of the Elasticsearch URI that will be available relative to the Beats Docker containers that will be deployed. If unsure, make it the IP address/hostname that you are able to access via SSH.__
+Set the `elasticsearch_username` and `elasticsearch_password` to equal the same username and password that was setup in the steps earlier to login to Kibana.
 
 Once the `inventory` file has been modified as needed, install the Ansible Galaxy role dependencies:
 ```
@@ -180,7 +178,7 @@ logging:
     elasticsearch_password: "changeme"
 ```
 
-Set the `elasticsearch_username` and `elasticsearch_password` to equal the same username and password that is setup 
+Set the `elasticsearch_username` and `elasticsearch_password` to equal the same username and password that was setup in the steps earlier to login to Kibana.
 
 Once the `inventory` file has been modified as needed, install the Ansible Galaxy role dependencies:
 ```
@@ -200,7 +198,7 @@ Assuming all of the above commands were correctly run and didn't have any errors
 
 ### Additional Configurations:
 
-If using ports 80 and 443 to serve Kibana via HTTP(S), you should probably restrict all ports associated with the ELK Stack to only be accessible from localhost (or approved hosts). These ports are:
+You should probably restrict all ports associated with the ELK Stack to only be accessible from approved hosts/IP ranges. These ports are:
 
 5601 - Kibana (https)
 9200 - Elasticsearch
