@@ -87,7 +87,7 @@ Beats are used to forward documents to the newly created ELK Stack so that there
 From the root directory of the local git repository that was cloned to the local machine, `cd` into the Beats playbook directory in this repository:
 
 ```
-cd ansible/blue-team-tools/logging/beats/
+cd ansible/blue-team-tools/beats/
 ```
 
 The following steps assume that you want to install all the [Beats by Elastic](https://www.elastic.co/products/beats) onto the same remote server running ELK.
