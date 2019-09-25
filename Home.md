@@ -1,9 +1,21 @@
 Welcome to the active-threat-hunting wiki!
 
+## Tool Listing:
+[Elastic Stack](https://github.com/heywoodlh/active-threat-hunting/tree/master/ansible/blue-team-tools/elk): Elasticsearch, Logstash and Kibana.
+
+[Elastic's Beats](https://github.com/heywoodlh/active-threat-hunting/tree/master/ansible/blue-team-tools/beats): Elastic's log shippers.
+
+[Elastalert](https://github.com/heywoodlh/active-threat-hunting/tree/master/ansible/blue-team-tools/elastalert): Open source alerting tool for Elastic Stack.
+
+[Kolide Fleet](https://github.com/heywoodlh/active-threat-hunting/tree/master/ansible/blue-team-tools/kolide-fleet): Centralized OSQuery Fleet Server
+
+[Kolide Launcher](https://github.com/heywoodlh/active-threat-hunting/tree/master/ansible/blue-team-tools/kolide-launcher): Kolide's pre-packaged OSQuery agent.
+
 ## Getting Started:
 Most of the valuable parts of the active-threat-hunting repository are in the `ansible` directory and the subdirectories contained within. The playbooks have been tested frequently before being published, but if a bug is encountered or a question arises feel free to open an issue on this Github repository. 
 
 **DISCLAIMER: This repository is for learning and is not following best practices for security. In production the deployment methods in this repository should be modified for each organization for security. Specifically, please don't save your usernames/passwords in the inventory file of each respective playbook. Use Ansible's vault or Ansible Awx for a native way.**
+
 
 ### Setting up Ansible: 
 
@@ -32,7 +44,7 @@ Once Ansible has been configured, `git clone` the active-threat-hunting reposito
 
 As stated above, most of the relevant tools for active-threat-hunting are available in the `ansible/blue-team-tools` directory.
 
-### General Workflow for Running a Playbook:
+### General Workflow for Deploying a Tool/Running a Playbook:
 
 1. `cd` into the directory of the tool you'd like to deploy. As an example, we'll use the Elastic Stack:
 
