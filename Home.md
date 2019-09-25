@@ -30,7 +30,7 @@ Once Ansible has been configured, `git clone` the active-threat-hunting reposito
 `git clone https://github.com/heywoodlh/active-threat-hunting.git && cd active-threat-hunting`
 
 
-Again, most of the relevant tools for active-threat-hunting are available in the `ansible/blue-team-tools` directory.
+As stated above, most of the relevant tools for active-threat-hunting are available in the `ansible/blue-team-tools` directory.
 
 ### General Workflow for Running a Playbook:
 
