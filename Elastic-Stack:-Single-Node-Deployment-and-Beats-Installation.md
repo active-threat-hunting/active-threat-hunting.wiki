@@ -22,9 +22,9 @@ The assumptions made in this example deployment:
 
 	Passwordless `sudo` authentication has been configured for `ansible` user on remote server.
 
-### ELK Installation:
+### Elastic Stack Installation:
 
-On your local machine, `git clone` the [active-threat-hunting repository](https://github.com/heywoodlh/active-threat-hunting] and `cd` into the appropriate directory:
+On your Ansible control node, `git clone` the [active-threat-hunting repository](https://github.com/heywoodlh/active-threat-hunting] and `cd` into the appropriate directory:
 
 ```
 git clone https://github.com/heywoodlh/active-threat-hunting.git
