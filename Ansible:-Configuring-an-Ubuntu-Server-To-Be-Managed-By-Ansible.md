@@ -47,7 +47,7 @@ echo "$ANSIBLE_USER ALL=NOPASSWD: ALL" | sudo tee -a "$SUDO_FILE"
 
 ```
 sudo mkdir -p "$ANSIBLE_USER_HOME/.ssh/"
-sudo echo "$SSH_PUBLIC_KEY" >> "$ANSIBLE_USER_HOME/.ssh/authorized_keys"
+echo "$SSH_PUBLIC_KEY" | sudo tee -a "$ANSIBLE_USER_HOME/.ssh/authorized_keys"
 sudo chmod 700 "$ANSIBLE_USER_HOME/.ssh/"
 sudo chmod 600 "$ANSIBLE_USER_HOME/.ssh/authorized_keys"
 sudo chown "$ANSIBLE_USER" "$ANSIBLE_USER_HOME/.ssh/"
