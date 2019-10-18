@@ -29,7 +29,7 @@ There will be two credentials needed for the event:
 1. Pod-admin credentials will be needed to access all of the tools in the pods. 
 2. User credentials for the Management Host.
 
-Both of these credentials should have been shared with you during the event or prior to the event. If you do not have these credentials please let someone on the Active Threat Hunting team know.
+Both of these credentials should have been shared with you during the event. If you do not have these credentials please let someone on the Active Threat Hunting team know.
 
 
 ### Connecting to Your Management Host:
