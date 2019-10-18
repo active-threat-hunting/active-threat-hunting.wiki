@@ -14,9 +14,9 @@ Pod4: 192.168.40.0/24
 ### Pod Hosts/Network Layout:
 
 ```
-192.168.X.5: guacamole
-192.168.X.10: elk
-192.168.X.15: fleet
+192.168.X.5: guacamole (rdp/ssh bastion)
+192.168.X.10: elk (logging)
+192.168.X.15: fleet (osquery)
 192.168.X.30: ubuntu-vm (management host)
 192.168.X.51: linux1
 192.168.X.52: linux2
