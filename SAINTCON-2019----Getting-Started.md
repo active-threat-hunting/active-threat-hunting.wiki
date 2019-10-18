@@ -72,7 +72,7 @@ Kolide Fleet: Centralized OSQuery server
 
 #### Accessing Tools:
 
-Use your pod-admin credentials that have been shared with you to login to each application or server. If you do not have those credentials, please ask an Active Threat Hunting staff member to provide them to you.
+Use your pod-admin credentials that have been shared with you to login to each application or server. If you do not have those credentials, please ask an Active Threat Hunting team member to provide them to you.
 
 
 ### Optional -- Chatting:
