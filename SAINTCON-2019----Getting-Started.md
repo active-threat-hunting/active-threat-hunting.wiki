@@ -18,6 +18,7 @@ Pod4: 192.168.40.0/24
 192.168.X.10: elk (logging)
 192.168.X.15: fleet (osquery)
 192.168.X.30: ubuntu-vm (management host)
+
 192.168.X.51: linux1
 192.168.X.52: linux2
 192.168.X.61: windows
