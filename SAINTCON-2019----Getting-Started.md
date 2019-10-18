@@ -2,8 +2,6 @@ Welcome to the Active Threat Hunting event at SAINTCON 2019!
 
 ## Accessing Pod Resources:
 
-A management host has been set up for you to access resources. Please refer to the section below on how to connect.
-
 We call each team and their resources in the Active Threat Hunting challenge a "pod". Each pod has the following CIDR ranges:
 
 ```
