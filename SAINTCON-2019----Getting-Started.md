@@ -38,7 +38,7 @@ A single Linux management host in your pod has been configured for you to do all
 
 `192.168.X.30` (e.g. Pod 1 would be `192.168.10.30`)
 
-You can use a Remote Desktop client on Windows, MacOS, or Linux to connect to the Linux management host or the Apache Guacamole instance described in the Tool URIs section below. Please use the user credentials shared with you in the Getting Started hints.
+You can use a Remote Desktop client on Windows, MacOS, or Linux to connect to the Linux management host or the Apache Guacamole instance described in the Tool URIs section below. Please use the user credentials for the Linux management host shared with you in the Getting Started hints.
 
 **Please do all of your work from this management host. If you would like to work from your own machine that is fine but will not be actively supported if issues are encountered.**
 
