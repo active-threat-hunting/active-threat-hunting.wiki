@@ -6,14 +6,16 @@ A management host has been set up for you to access resources. Please refer to t
 
 We call each team and their resources in the Active Threat Hunting challenge a "pod". Each pod has the following CIDR ranges:
 
+```
 Pod1: 192.168.10.0/24
 Pod2: 192.168.20.0/24
 Pod3: 192.168.30.0/24
 Pod4: 192.168.40.0/24
-
+```
 
 ### Pod Hosts/Network Layout:
 
+```
 192.168.X.5: guacamole
 192.168.X.10: elk
 192.168.X.15: fleet
@@ -21,6 +23,7 @@ Pod4: 192.168.40.0/24
 192.168.X.51: linux1
 192.168.X.52: linux2
 192.168.X.61: windows
+```
 
 ### Credentials:
 
@@ -52,19 +55,21 @@ The following resources are available in the management host:
 
 ### Tool URIs:
 
+```
 CTFd: https://192.168.1.21
 Apache Guacamole: https://192.168.X.5
 ELK: https://192.168.X.10:5601
 Kolide Fleet: https://192.168.X.15:8080
-
+```
 
 #### Tool Description:
 
+```
 CTFd: Web application housing all challenges
 Apache Guacamole: Bastion host with pre-configured SSH and RDP connections
 ELK: Central logging server
 Kolide Fleet: Centralized OSQuery server
-
+```
 
 #### Accessing Tools:
 
