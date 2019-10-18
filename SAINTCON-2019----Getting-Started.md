@@ -72,3 +72,12 @@ Kolide Fleet: Centralized OSQuery server
 #### Accessing Tools:
 
 Use your pod-admin credentials that have been shared with you to login to each application or server. If you do not have those credentials, please ask an Active Threat Hunting staff member to provide them to you.
+
+
+### Optional -- Chatting:
+
+If you'd like to have a messaging service in place for chatting with other members of your team (in order to easily share credentials, links, etc.) please use [CloakMy's Chatting Service](https://cloakmy.org/c):
+
+1. Go to [https://cloakmy.org/c](https://cloakmy.org/c)
+2. Set your username, room password and then Create Room
+3. Share the room link with your teammates
