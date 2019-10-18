@@ -36,7 +36,7 @@ Both of these credentials will be available as hints in the Getting Started chal
 
 A single Linux management host in your pod has been configured for you to do all your work from. It has the following IP address scheme in your pod:
 
-192.168.X.30
+`192.168.X.30` (e.g. Pod 1 would be `192.168.10.30`)
 
 You can use a Remote Desktop client on Windows, MacOS, or Linux to connect to the Linux management host or the Apache Guacamole instance described in the Tool URIs section. Please use the user credentials shared with you at the event.
 
